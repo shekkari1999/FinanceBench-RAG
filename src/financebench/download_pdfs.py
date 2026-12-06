@@ -1,19 +1,15 @@
+"""
+Helps download pdfs 
+"""
 import json
 import os
 import urllib.request
+from financebench.data_utils import ROOT, load_questions
+from pathlib import Path
 
-records = []
-with open('/Users/shekkari/FinanceBench/financebench_merged.jsonl') as f:
-    for line in f:
-        records.append(json.loads(line))
 
-doc_names = []
-for record in records:
-    doc_names.append(record['doc_name'])
-
-## remove any duplicates
-doc_names = set(doc_names)
-
+questions = load_questions(ROOT/'data/questions.jsonl')
+doc_names = {q['doc_name'] for q in questions}
 
 ## download 
 os.makedirs('data/pdfs', exist_ok=True)

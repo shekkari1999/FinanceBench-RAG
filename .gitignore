@@ -16,3 +16,4 @@ wheels/
 .env.*
 data/pdfs
 *.pdf
+runs/
