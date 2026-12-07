@@ -17,3 +17,5 @@ wheels/
 data/pdfs
 *.pdf
 runs/
+data/parsed/
+*.log
