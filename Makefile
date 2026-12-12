@@ -1,12 +1,22 @@
-.PHONY: download check split data
+.PHONY: data index run grade report
 
-download:
-	uv run src/financebench/download_pdfs.py
+# Download the 84 filings and parse them (about 2 hours)
+data:
+	uv run python -m financebench.download
+	uv run python -m financebench.parse
 
-check:
-	uv run src/financebench/check_pdfs.py
+# Chunk and embed (about $1.30)
+index:
+	uv run python -m financebench.index
 
-split:
-	uv run src/financebench/split_data.py
+# Answer all 150 questions with RAG (about $4). Other systems: make run SYSTEM=closed_book
+SYSTEM ?= rag
+run:
+	uv run python -m financebench.run $(SYSTEM)
 
-data: download check
+grade:
+	uv run python -m financebench.grade $(SYSTEM)
+
+report:
+	uv run python -m financebench.report
+	uv run python -m financebench.view
